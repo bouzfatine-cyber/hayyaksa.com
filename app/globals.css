@@ -160,11 +160,12 @@ html {
 /* Premium Hero Title */
 .hero-title {
   font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
- font-size: clamp(2.75rem, 4.8vw, 3.9rem);
+  font-size: clamp(2.25rem, 3vw + 1rem, 3.9rem);
   font-weight: 700;
-   line-height: 1.05;
+  line-height: 1.15;
   letter-spacing: -0.03em;
   color: #1E1E1E;
+  text-wrap: balance;
 }
 
 .gradient-text {

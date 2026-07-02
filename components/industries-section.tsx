@@ -56,26 +56,39 @@ export function IndustriesSection() {
           >
             {t("industries.title")}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-center text-lg leading-8 text-muted-foreground">
             {t("industries.subtitle")}
           </p>
         </motion.div>
 
         {/* Industries Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {industries.map((industry, index) => (
             <motion.div
               key={industry.nameKey}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1 * index }}
-              className="group p-6 bg-[#F8F9FB] rounded-2xl hover:bg-white hover:shadow-lg transition-all duration-300 text-center"
+              className="
+group
+flex flex-col
+h-full
+p-7
+bg-[#F8F9FB]
+rounded-2xl
+text-center
+hover:bg-white
+hover:shadow-xl
+hover:-translate-y-2
+transition-all
+duration-300
+"
             >
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-white group-hover:bg-gradient-to-br group-hover:from-[#00338D] group-hover:to-[#4B9FE1] flex items-center justify-center mb-4 transition-all duration-300 shadow-sm">
+              <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-white shadow-sm flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-[#00338D] group-hover:to-[#4B9FE1] transition-all duration-300">
                 <industry.icon className="w-8 h-8 text-[#00338D] group-hover:text-white transition-colors" />
               </div>
-              <h3 className="font-semibold text-foreground mb-2">{t(industry.nameKey)}</h3>
-              <p className="text-sm text-muted-foreground">{t(industry.descKey)}</p>
+              <h3 className="min-h-[56px] text-lg font-semibold text-foreground mb-3">{t(industry.nameKey)}</h3>
+              <p className="mt-auto text-sm leading-relaxed text-muted-foreground">{t(industry.descKey)}</p>
             </motion.div>
           ))}
         </div>

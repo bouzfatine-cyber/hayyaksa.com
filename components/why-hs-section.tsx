@@ -88,7 +88,7 @@ export function WhyHSSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="mb-24"
         >
           <span 
             className={`text-sm font-semibold text-[#4B9FE1] uppercase tracking-wider block ${locale === "ar" ? "" : "text-center"}`}
@@ -102,7 +102,7 @@ export function WhyHSSection() {
           >
             {t("whyHS.title")}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mx-auto max-w-2xl text-center text-lg leading-8 text-muted-foreground">
             {t("whyHS.subtitle")}
           </p>
         </motion.div>
@@ -120,7 +120,7 @@ export function WhyHSSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1 * index }}
-              className="text-center p-6 bg-white rounded-2xl shadow-sm"
+              className="group flex flex-col h-full p-6 bg-white rounded-2xl shadow-sm hover:shadow-lg hover:-translate-y-2 transition-all duration-300"
             >
               <AnimatedCounter value={stat.value} suffix={stat.suffix} isText={stat.isText} />
               <p className="text-sm text-muted-foreground mt-2">{stat.label}</p>
@@ -129,20 +129,32 @@ export function WhyHSSection() {
         </motion.div>
 
         {/* Benefits Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
           {benefits.map((benefit, index) => (
             <motion.div
               key={benefit.titleKey}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.3 + 0.1 * index }}
-              className="group p-6 bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300"
+              className={`
+group
+p-6
+bg-white
+rounded-2xl
+shadow-sm
+hover:shadow-md
+transition-all
+duration-300
+lg:col-span-2
+${index === 3 ? "lg:col-start-2" : ""}
+${index === 4 ? "lg:col-start-4" : ""}
+`}
             >
-              <div className="w-12 h-12 rounded-xl bg-[#DCEBFA] flex items-center justify-center mb-4 group-hover:bg-[#00338D] transition-colors">
+              <div className="w-14 h-14 rounded-xl bg-[#DCEBFA] flex items-center justify-center mb-4 group-hover:bg-[#00338D] transition-colors">
                 <benefit.icon className="w-6 h-6 text-[#00338D] group-hover:text-white transition-colors" />
               </div>
-              <h3 className="font-semibold text-lg text-foreground mb-2">{t(benefit.titleKey)}</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">{t(benefit.descKey)}</p>
+              <h3 className="font-semibold text-lg text-foreground mb-3 min-h-[56px]">{t(benefit.titleKey)}</h3>
+              <p className="mt-auto text-muted-foreground text-sm leading-relaxed">{t(benefit.descKey)}</p>
             </motion.div>
           ))}
         </div>

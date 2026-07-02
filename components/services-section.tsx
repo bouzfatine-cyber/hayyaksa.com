@@ -71,7 +71,7 @@ export function ServicesSection() {
   const isRTL = locale === "ar"
 
   return (
-    <section id="services" className="py-24 bg-white">
+    <section id="services" className="py-28 bg-white">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -93,13 +93,24 @@ export function ServicesSection() {
           >
             {t("services.title")}
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p
+  className="
+    mt-6
+    mx-auto
+    max-w-[720px]
+    text-center
+    text-lg
+    leading-8
+    text-muted-foreground
+    text-balance
+  "
+>
             {t("services.subtitle")}
           </p>
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {servicesConfig.map((service, index) => {
             const IconComponent = service.icon
 
@@ -111,30 +122,63 @@ export function ServicesSection() {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -8, boxShadow: "0 20px 40px rgba(0, 51, 141, 0.1)" }}
-                className="group relative bg-white rounded-xl p-8 border border-gray-200 hover:border-[#00338D]/30 transition-all duration-300"
+                className="
+group
+relative
+flex
+flex-col
+h-full
+rounded-2xl
+border
+border-slate-200
+bg-white
+p-8
+transition-all
+duration-300
+hover:-translate-y-2
+hover:border-[#00338D]/20
+hover:shadow-xl
+"
               >
                 {/* Icon Container */}
                 <div className="mb-6 inline-block">
-                  <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4">
+                  <div className="
+flex
+h-16
+w-16
+items-center
+justify-center
+rounded-2xl
+bg-[#EEF5FF]
+transition-colors
+group-hover:bg-[#00338D]
+">
                     <IconComponent
-                      className="w-8 h-8  group-hover:text-[#002266] transition-colors"
+                      className="
+h-8
+w-8
+text-[#00338D]
+transition-colors
+duration-300
+group-hover:text-white
+"
                       strokeWidth={1.5}
                     />
                   </div>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl font-bold text-foreground mb-3">
+                <h3 className="min-h-[64px] text-xl font-semibold text-foreground">
                   {t(service.titleKey)}
                 </h3>
 
                 {/* Description */}
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <p className="mt-3 text-[15px] leading-7 text-muted-foreground flex-grow">
                   {t(service.descKey)}
                 </p>
 
                 {/* Hover Accent */}
-                <div className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-[#00338D] to-[#4B9FE1] rounded-full w-0 group-hover:w-full transition-all duration-500" />
+                <div className="absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-gradient-to-r from-[#00338D] to-[#4B9FE1] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
               </motion.div>
             )
           })}

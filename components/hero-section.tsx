@@ -56,25 +56,33 @@ export function HeroSection() {
   initial={{ opacity: 0, y: 20 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ delay: 0.3, duration: 0.6 }}
-  className="hero-title mb-6"
+  className={`hero-title mb-6 ${locale === "ar" ? "leading-[1.35]" : ""}`}
 >
-  <div className="block lg:whitespace-nowrap">
+  <div
+    className={`block ${
+      locale === "ar" ? "mb-2 leading-[1.35]" : "lg:whitespace-nowrap"
+    }`}
+  >
+    {t("hero.titleLine1")}
+  </div>
 
-{t("hero.titleLine1")}
+  <div
+    className={`block gradient-text ${
+      locale === "ar"
+        ? "mb-2 leading-[1.35]"
+        : "lg:whitespace-nowrap"
+    }`}
+  >
+    {t("hero.titleLine2")}
+  </div>
 
-</div>
-
-<div className="block lg:whitespace-nowrap gradient-text">
-
-{t("hero.titleLine2")}
-
-</div>
-
-<div className="block lg:whitespace-nowrap">
-
-{t("hero.titleLine3")}
-
-</div>
+  <div
+    className={`block ${
+      locale === "ar" ? "leading-[1.35]" : "lg:whitespace-nowrap"
+    }`}
+  >
+    {t("hero.titleLine3")}
+  </div>
 </motion.h1>
             {/* Subtext */}
             <motion.p
