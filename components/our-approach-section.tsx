@@ -55,13 +55,13 @@ export default function OurApproachSection() {
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-2">
             {t("ourApproach.title")}
           </h2>
-          <p className="text-lg text-gray-600 mt-4">
-            {t("ourApproach.subtitle")}
-          </p>
+         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
+  {t("ourApproach.subtitle")}
+</p>
         </motion.div>
 
         {/* Four-Card Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {approaches.map((approach, index) => (
             <motion.div
               key={index}
@@ -71,19 +71,19 @@ export default function OurApproachSection() {
               className="h-full"
             >
               <div
-                className={`bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg transition-shadow p-8 flex flex-col h-full ${
-                  locale === "ar" ? "text-right" : ""
-                }`}
-              >
+  className={`group h-full rounded-2xl bg-white border border-gray-200 p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:border-[#00338D]/20 ${
+    locale === "ar" ? "text-right" : ""
+  }`}
+>
                 <div className="flex items-start mb-4">
-  <div className="w-12 h-12 rounded-xl bg-[#EEF6FD]center justify-center">
-    <approach.icon className="w-6 h-6  text-[#00338D]"/>
-  </div>
+  <div className="w-14 h-14 rounded-xl bg-[#DCEBFA] flex items-center justify-center mb-6 group-hover:bg-[#00338D] transition-colors duration-300">
+  <approach.icon className="w-7 h-7 text-[#00338D] group-hover:text-white transition-colors duration-300" />
 </div>
-                <h3 className="font-serif text-xl font-bold text-foreground mb-3">
+</div>
+                <h3 className="text-xl font-semibold text-foreground mb-4">
                   {t(approach.titleKey)}
                 </h3>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-muted-foreground leading-7 text-[15px]">
                   {t(approach.descriptionKey)}
                 </p>
               </div>

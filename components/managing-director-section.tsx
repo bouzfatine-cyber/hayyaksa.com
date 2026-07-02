@@ -40,7 +40,7 @@ export function ManagingDirectorSection() {
 
           {/* Title */}
           <h2 
-            className={`font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-white mt-4 mb-12 text-balance ${locale === "ar" ? "" : "text-center"}`}
+            className={`font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mt-4 mb-12 text-balance ${locale === "ar" ? "" : "text-center"}`}
             style={locale === "ar" ? { textAlign: "center" } : {}}
           >
             {t("managingDirector.messageTitle")}
@@ -59,14 +59,14 @@ export function ManagingDirectorSection() {
                   href="https://www.linkedin.com/in/mostafa-aouich-business-consultant/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block cursor-pointer transition-transform duration-300 hover:scale-105"
+                  className="group block"
                 >
                   <Image
                     src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Mostafa-51xHUepPEIh9M7lBZp1pWErBakoeqX.png"
                     alt={t("managingDirector.name")}
                     width={400}
                     height={500}
-                    className="w-full h-auto object-cover"
+                    className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </a>
               </div>
@@ -78,40 +78,46 @@ export function ManagingDirectorSection() {
 
           {/* Name */}
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className={`mb-8 ${locale !== "ar" ? "text-center" : ""}`}
-          >
-            <div className="font-serif text-2xl md:text-3xl text-white mb-1">
-              {t("managingDirector.name")}
-            </div>
-            <div className="text-[#4B9FE1] font-medium">
-              {t("managingDirector.role")}
-            </div>
-            <div className="text-white/60 text-sm">
-              {t("managingDirector.company")}
-              <div className="mt-4 border-l-4 border-primary pl-4">
-  <p className="text-lg font-medium text-foreground">
-    "{t('managingDirector.leadershipQuote')}"
+  initial={{ opacity: 0, y: 10 }}
+  animate={isInView ? { opacity: 1, y: 0 } : {}}
+  transition={{ duration: 0.6, delay: 0.4 }}
+  className="text-center mb-14"
+>
+  <h3 className="font-serif text-3xl text-white">
+    {t("managingDirector.name")}
+  </h3>
+
+  <p className="mt-2 text-[#4B9FE1] font-medium">
+    {t("managingDirector.role")}
   </p>
-</div>
-            </div>
-          </motion.div>
+
+  <p className="text-white/60 text-sm">
+    {t("managingDirector.company")}
+  </p>
+
+  <div className="mt-8 max-w-2xl mx-auto border-l-4 border-[#4B9FE1] pl-6 text-left">
+    <p className="text-xl italic text-white">
+      "{t("managingDirector.leadershipQuote")}"
+    </p>
+  </div>
+</motion.div>
 
           {/* Message Text - Glass Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="glass-card-dark bg-white/10 backdrop-blur-md rounded-2xl p-8 md:p-10 border border-white/10 text-left"
+            className="max-w-3xl mx-auto"
           >
-            <p className="text-white/90 leading-relaxed text-lg mb-6">
-              "{t("managingDirector.messageP1")}"
-            </p>
-            <p className="text-white/90 leading-relaxed text-lg mb-6">
-              "{t("managingDirector.messageP2")}"
-            </p>
+            <div className="max-w-3xl mx-auto space-y-8 text-center">
+  <p className="text-xl leading-9 text-white/90">
+    {t("managingDirector.messageP1")}
+  </p>
+
+  <p className="text-xl leading-9 text-white/80">
+    {t("managingDirector.messageP2")}
+  </p>
+</div>
           </motion.div>
         </motion.div>
       </div>
