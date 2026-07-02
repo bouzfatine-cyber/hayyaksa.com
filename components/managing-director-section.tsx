@@ -91,6 +91,11 @@ export function ManagingDirectorSection() {
             </div>
             <div className="text-white/60 text-sm">
               {t("managingDirector.company")}
+              <div className="mt-4 border-l-4 border-primary pl-4">
+  <p className="text-lg font-medium text-foreground">
+    "{t('managingDirector.leadershipQuote')}"
+  </p>
+</div>
             </div>
           </motion.div>
 

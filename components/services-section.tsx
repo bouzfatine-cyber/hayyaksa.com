@@ -117,7 +117,7 @@ export function ServicesSection() {
                 <div className="mb-6 inline-block">
                   <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4">
                     <IconComponent
-                      className="w-8 h-8 text-[#00338D] group-hover:text-[#002266] transition-colors"
+                      className="w-8 h-8  group-hover:text-[#002266] transition-colors"
                       strokeWidth={1.5}
                     />
                   </div>

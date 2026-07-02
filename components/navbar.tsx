@@ -48,10 +48,11 @@ export function Navbar() {
 
   // Get navbar links with correct section IDs
   const getNavLinks = () => [
-    { href: `/${locale}/#about`, key: "navbar.aboutUs" },
     { href: `/${locale}/#why-hs`, key: "navbar.whyChooseUs" },
     { href: `/${locale}/#services`, key: "navbar.services" },
     { href: `/${locale}/#industries`, key: "navbar.industries" },
+     { href: `/${locale}/#about`, key: "navbar.aboutUs" },
+     { href: `/${locale}/#approach`, key: "navbar.ourApproach" },
     { href: `/${locale}/insights`, key: "navbar.insights" },
     { href: `/${locale}/#contact`, key: "navbar.contact" },
   ]

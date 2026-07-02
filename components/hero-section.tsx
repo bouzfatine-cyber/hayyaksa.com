@@ -30,7 +30,7 @@ export function HeroSection() {
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-12 items-center">
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -51,23 +51,37 @@ export function HeroSection() {
             </motion.div>
 
             {/* Headline - MULTILINGUAL WITH GRADIENT */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="hero-title mb-6"
-            >
-              {t("hero.titleBefore")}
-              <span className="gradient-text">{t("hero.titleGradient")}</span>
-              {t("hero.titleAfter")}
-            </motion.h1>
+        {/* Headline */}
+<motion.h1
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ delay: 0.3, duration: 0.6 }}
+  className="hero-title mb-6"
+>
+  <div className="block lg:whitespace-nowrap">
 
+{t("hero.titleLine1")}
+
+</div>
+
+<div className="block lg:whitespace-nowrap gradient-text">
+
+{t("hero.titleLine2")}
+
+</div>
+
+<div className="block lg:whitespace-nowrap">
+
+{t("hero.titleLine3")}
+
+</div>
+</motion.h1>
             {/* Subtext */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 max-w-xl"
+              className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 max-w-2xl"
             >
               {t("hero.subtitle")}
             </motion.p>
@@ -130,17 +144,26 @@ export function HeroSection() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.7, duration: 0.6 }}
-              className="flex flex-wrap items-center gap-6 mt-12 pt-8 border-t border-border/50"
-            >
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+  className="
+mt-10
+pt-6
+border-t
+border-border/50
+grid
+grid-cols-3
+gap-8
+items-start
+"
+>
+              <div className="flex items-start justify-start gap-3">
                 <Shield className="w-5 h-5 text-[#00338D]" />
                 <span>{t("hero.trustSignal1")}</span>
               </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+             <div className="flex items-start justify-start gap-3">
                 <Globe className="w-5 h-5 text-[#00338D]" />
                 <span>{t("hero.trustSignal2")}</span>
               </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <div className="flex items-start justify-start gap-3">
                 <Handshake className="w-5 h-5 text-[#00338D]" />
                 <span>{t("hero.trustSignal3")}</span>
               </div>
@@ -154,7 +177,7 @@ export function HeroSection() {
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
             className="hidden lg:block lg:-mt-40"
           >
-            <div className="glass-card rounded-2xl p-8 shadow-xl">
+            <div className="glass-card max-w-[460px] ml-auto rounded-2xl p-6 shadow-xl">
               <h3 className="font-serif text-xl font-semibold text-foreground mb-6">
                 {t("hero.glassCardTitle")}
               </h3>
