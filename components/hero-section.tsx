@@ -189,7 +189,7 @@ items-start
               <h3 className="font-serif text-xl font-semibold text-foreground mb-6">
                 {t("hero.glassCardTitle")}
               </h3>
-              <div className="grid grid-cols-2 gap-6">
+             <div className="grid grid-cols-2 gap-6">
                 <div className="text-center p-4 bg-[#F8F9FB] rounded-xl">
                   <div className="text-3xl font-bold text-[#00338D] mb-1">100+</div>
                   <div className="text-sm text-muted-foreground">{t("hero.stat1Label")}</div>
