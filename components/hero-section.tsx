@@ -30,7 +30,7 @@ export function HeroSection() {
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20">
-        <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-12 items-center">
+        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 items-center">
           {/* Left Content */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -56,7 +56,13 @@ export function HeroSection() {
   initial={{ opacity: 0, y: 20 }}
   animate={{ opacity: 1, y: 0 }}
   transition={{ delay: 0.3, duration: 0.6 }}
-  className={`hero-title mb-6 ${locale === "ar" ? "leading-[1.35]" : ""}`}
+  className={`hero-title mb-6 ${
+  locale === "ar"
+    ? "leading-[1.35]"
+    : locale === "fr"
+      ? "text-5xl lg:text-6xl leading-tight"
+      : ""
+}`}
 >
   <div
     className={`block ${
@@ -185,7 +191,11 @@ items-start
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
             className="hidden lg:block lg:-mt-40"
           >
-            <div className="glass-card max-w-[460px] ml-auto rounded-2xl p-6 shadow-xl">
+            <div className={`glass-card w-full ml-auto rounded-2xl shadow-xl ${
+  locale === "fr"
+    ? "max-w-[470px] p-5"
+    : "max-w-[500px] p-6"
+}`}>
               <h3 className="font-serif text-xl font-semibold text-foreground mb-6">
                 {t("hero.glassCardTitle")}
               </h3>

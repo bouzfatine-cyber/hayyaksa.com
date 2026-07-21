@@ -65,20 +65,24 @@ export function AboutSection() {
   initial={{ opacity: 0, y: 30 }}
   animate={isInView ? { opacity: 1, y: 0 } : {}}
   transition={{ duration: 0.8, delay: 0.2 }}
-  className="max-w-4xl mx-auto text-center"
->
-            <span className="text-sm font-semibold text-[#4B9FE1] uppercase tracking-wider">
+  className="max-w-4xl mx-auto text-center">
+            <span className="block text-center text-sm font-semibold text-[#4B9FE1] uppercase tracking-wider">
               {t("aboutUs.sectionLabel")}
             </span>
             <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6 text-center text-balance">
   {t("aboutUs.title")}
 </h2>
-            <p className="mx-auto max-w-3xl text-lg leading-8 text-center text-muted-foreground mb-8">
-              {t("aboutUs.para1")}
-            </p>
-            <p className="mx-auto max-w-3xl leading-8 text-center text-muted-foreground mb-12">
-              {t("aboutUs.para2")}
-            </p>
+            <p
+  className="mx-auto max-w-3xl text-lg leading-8 text-center text-muted-foreground mb-8"
+>
+  {t("aboutUs.para1")}
+</p>
+
+<p
+  className="mx-auto max-w-3xl leading-8 text-center text-muted-foreground mb-12"
+>
+  {t("aboutUs.para2")}
+</p>
 
             {/* Pillars */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -88,13 +92,8 @@ export function AboutSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, delay: 0.4 + 0.1 * index }}
-                  className={`
-  ${
-    locale === "ar"
-      ? "flex-row-reverse text-right"
-      : "text-left"
-  }
-  flex items-start gap-4
+className={`
+  flex flex-row items-start gap-4
   rounded-2xl
   bg-white
   p-6
@@ -102,19 +101,22 @@ export function AboutSection() {
   hover:shadow-lg
   transition-all
   duration-300
+  ${locale === "ar" ? "text-right" : "text-left"}
 `}
                 >
-                  <div className="w-12 h-12 rounded-lg bg-[#DCEBFA] flex items-center justify-center flex-shrink-0">
-                    <pillar.icon className="w-6 h-6 text-[#00338D]" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground mb-1">
-                      {t(pillar.titleKey)}
-                    </h3>
-                    <p className="text-sm text-muted-foreground">
-                      {t(pillar.descKey)}
-                    </p>
-                  </div>
+<div className="w-12 h-12 rounded-lg bg-[#DCEBFA] flex items-center justify-center flex-shrink-0">
+  <pillar.icon className="w-6 h-6 text-[#00338D]" />
+</div>
+
+<div className="flex-1">
+  <h3 className="font-semibold text-foreground mb-1">
+    {t(pillar.titleKey)}
+  </h3>
+
+  <p className="text-sm text-muted-foreground">
+    {t(pillar.descKey)}
+  </p>
+</div>
                 </motion.div>
               ))}
             </div>

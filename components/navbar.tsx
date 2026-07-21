@@ -97,22 +97,19 @@ export function Navbar() {
   )
 
   // Navigation Links component
-  const NavLinks = () => (
-    <div className="flex items-center gap-8 rtl:flex-row-reverse">
-      {(locale === "ar"
-  ? [...getNavLinks()].reverse()
-  : getNavLinks()
-).map((link) => (
-        <Link
-          key={link.href}
-          href={link.href}
-          className="text-sm font-medium transition-colors hover:text-[#00338D]"
-        >
-          {t(link.key)}
-        </Link>
-      ))}
-    </div>
-  )
+ const NavLinks = () => (
+  <div className="flex items-center gap-5 xl:gap-8">
+    {getNavLinks().map((link) => (
+      <Link
+        key={link.href}
+        href={link.href}
+        className="text-[15px] font-medium whitespace-nowrap transition-colors hover:text-[#00338D]"
+      >
+        {t(link.key)}
+      </Link>
+    ))}
+  </div>
+)
 
   // Logo component
   const Logo = () => (
@@ -160,7 +157,7 @@ export function Navbar() {
           <div
             className="h-20 flex lg:grid items-center"
             style={{
-              gridTemplateColumns: "auto 1fr auto",
+  gridTemplateColumns: "180px minmax(0,1fr) auto",
               gridAutoFlow: "column",
             }}
             dir={locale === "ar" ? "rtl" : undefined}

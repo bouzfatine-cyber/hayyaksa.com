@@ -95,11 +95,17 @@ export function ManagingDirectorSection() {
     {t("managingDirector.company")}
   </p>
 
-  <div className="mt-8 max-w-2xl mx-auto border-l-4 border-[#4B9FE1] pl-6 text-left">
-    <p className="text-xl italic text-white">
-      "{t("managingDirector.leadershipQuote")}"
-    </p>
-  </div>
+  <div
+  className={`mt-8 max-w-2xl mx-auto ${
+    locale === "ar"
+      ? "border-r-4 border-[#4B9FE1] pr-6 text-right"
+      : "border-l-4 border-[#4B9FE1] pl-6 text-left"
+  }`}
+>
+  <p className="text-xl italic text-white">
+    "{t("managingDirector.leadershipQuote")}"
+  </p>
+</div>
 </motion.div>
 
           {/* Message Text - Glass Card */}
