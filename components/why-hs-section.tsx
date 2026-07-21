@@ -145,6 +145,9 @@ shadow-sm
 hover:shadow-md
 transition-all
 duration-300
+flex
+flex-col
+h-full
 lg:col-span-2
 ${index === 3 ? "lg:col-start-2" : ""}
 ${index === 4 ? "lg:col-start-4" : ""}
@@ -153,7 +156,7 @@ ${index === 4 ? "lg:col-start-4" : ""}
               <div className="w-14 h-14 rounded-xl bg-[#DCEBFA] flex items-center justify-center mb-4 group-hover:bg-[#00338D] transition-colors">
                 <benefit.icon className="w-6 h-6 text-[#00338D] group-hover:text-white transition-colors" />
               </div>
-              <h3 className="font-semibold text-lg text-foreground mb-3 min-h-[56px]">{t(benefit.titleKey)}</h3>
+              <h3 className="font-semibold text-lg text-foreground mb-3">{t(benefit.titleKey)}</h3>
               <p className="mt-auto text-muted-foreground text-sm leading-relaxed">{t(benefit.descKey)}</p>
             </motion.div>
           ))}
