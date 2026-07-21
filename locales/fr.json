@@ -23,7 +23,7 @@
   "titleLine2": " s'implanter, se développer et réussir",
   "titleLine3": " en Arabie saoudite",
 
-  "subtitle": "Que vous souhaitiez entrer sur le marché saoudien ou développer vos activités existantes, Hayyak & Solutions associe conseil stratégique et solutions d'affaires intégrées. De la création d'entreprise et des services aux entreprises aux ressources humaines, à la gestion de la paie, à la comptabilité, à la fiscalité, à l'immigration et aux partenariats stratégiques, nous aidons les entreprises à relever les défis, saisir les opportunités et assurer une croissance durable en Arabie saoudite.",
+  "subtitle": "Que vous souhaitiez entrer sur le marché saoudien ou développer vos activités existantes, Hayyak & Solutions associe conseil stratégique et solutions d'affaires intégrées. De la création d'entreprise et des services aux entreprises aux ressources humaines, à la gestion de la paie, aux études de Faisabilité, au Conseil Stratégique, à l'immigration et aux partenariats stratégiques, nous aidons les entreprises à relever les défis, saisir les opportunités et assurer une croissance durable en Arabie saoudite.",
 
   "cta1": "Prendre Contact",
   "cta2": "Découvrir nos services",
@@ -68,10 +68,39 @@
   "benefit3Desc": "Nous combinons planification stratégique et accompagnement concret pour transformer les opportunités en résultats mesurables.",
 
   "benefit4Title": "Un accompagnement de bout en bout",
-  "benefit4Desc": "De la création d'entreprise et de la conformité réglementaire aux ressources humaines, à la comptabilité, à l'immigration et au développement de votre activité, nous vous accompagnons à chaque étape de votre parcours.",
+  "benefit4Desc": "De la création d'entreprise et de la conformité réglementaire aux ressources humaines, aux études de Faisabilité, à l'immigration et au développement de votre activité, nous vous accompagnons à chaque étape de votre parcours.",
 
   "benefit5Title": "Un partenariat sur le long terme",
   "benefit5Desc": "Nous construisons des relations durables et vous accompagnons à mesure que votre entreprise se développe et évolue en Arabie saoudite."
+},
+"services": {
+  "sectionLabel": "Services",
+  "title": "Des solutions d'entreprise de bout en bout à chaque étape de votre développement",
+  "subtitle": "Que vous lanciez une nouvelle entreprise, gériez vos opérations quotidiennes ou prépariez votre prochaine phase de croissance, nos solutions intégrées sont conçues pour soutenir votre réussite à chaque étape.",
+
+  "service1Title": "Création d'Entreprise & Services d'Accompagnement",
+  "service1Desc": "Création de sociétés, accompagnement à l'entrée sur le marché, obtention de licences et services de support aux entreprises.",
+
+  "service2Title": "Gestion des Ressources Humaines & Services de Paie",
+  "service2Desc": "Recrutement, gestion de la paie et administration des ressources humaines adaptés aux besoins de votre entreprise.",
+
+  "service3Title": "Solutions de Bureaux & Espaces de Travail",
+  "service3Desc": "Bureaux flexibles, bureaux virtuels et solutions d'espaces de travail conçus pour soutenir vos activités.",
+
+  "service4Title": "Études de Faisabilité & Conseil Stratégique",
+  "service4Desc": "Des études de faisabilité complètes et des services de conseil stratégique pour évaluer le potentiel du marché, la viabilité financière, les exigences opérationnelles et les opportunités d'investissement, afin de vous aider à prendre des décisions éclairées et à assurer une croissance durable en Arabie saoudite.",
+
+  "service5Title": "Services d'Immigration & Mobilité Internationale",
+  "service5Desc": "Visas d'affaires, permis de travail, relocalisation des employés et accompagnement en mobilité internationale.",
+
+  "service6Title": "Représentation d'Entreprise",
+  "service6Desc": "Représentation d'entreprise, gestion des relations avec les parties prenantes et accompagnement local des activités.",
+
+  "service7Title": "Développement Commercial",
+  "service7Desc": "Stratégies de croissance, expansion sur le marché et développement commercial adaptés à vos objectifs.",
+
+  "service8Title": "Partenariats Stratégiques",
+  "service8Desc": "Création d'alliances stratégiques, développement de partenariats locaux et accès au marché pour accélérer la croissance de votre entreprise."
 },
   "industries": {
   "sectionLabel": "Secteurs",
@@ -113,7 +142,7 @@
 
   "para1": "L'Arabie saoudite est aujourd'hui l'une des destinations économiques les plus dynamiques au monde, offrant des opportunités exceptionnelles aux entreprises souhaitant se développer. Transformer ces opportunités en succès durable exige une expertise locale, une vision stratégique et un partenaire capable d'assurer une exécution efficace.",
 
-  "para2": "Hayyak & Solutions associe conseil stratégique et solutions d'affaires intégrées afin d'aider les entreprises internationales et régionales à s'implanter, exercer leurs activités et se développer en toute confiance. De la création d'entreprise et des services aux entreprises aux ressources humaines, à la gestion de la paie, à la comptabilité, au conseil fiscal, à l'immigration et aux partenariats stratégiques, nous simplifions les processus complexes pour vous permettre de vous concentrer sur le développement de votre activité.",
+  "para2": "Hayyak & Solutions associe conseil stratégique et solutions d'affaires intégrées afin d'aider les entreprises internationales et régionales à s'implanter, exercer leurs activités et se développer en toute confiance. De la création d'entreprise et des services aux entreprises aux ressources humaines, à la gestion de la paie, aux études de Faisabilité, au Conseil Stratégique, à l'immigration et aux partenariats stratégiques, nous simplifions les processus complexes pour vous permettre de vous concentrer sur le développement de votre activité.",
 
   "para3": "Grâce à notre parfaite connaissance du cadre réglementaire, de l'environnement des affaires et des opportunités du marché saoudien, nous construisons des partenariats durables qui favorisent une croissance pérenne. Notre engagement va au-delà de la résolution des défis d'aujourd'hui : nous aidons votre entreprise à bâtir les bases d'un succès durable en Arabie saoudite.",
 
@@ -162,7 +191,7 @@
   "approach2Description": "Évoluez avec confiance dans l'environnement économique saoudien en constante évolution. Notre connaissance du marché local et notre expertise réglementaire vous permettent de prendre des décisions éclairées tout en réduisant les risques et la complexité.",
 
   "approach3Title": "Accompagnement intégré",
-  "approach3Description": "De la création d'entreprise et de la conformité réglementaire aux ressources humaines, à la comptabilité, à l'immigration et au soutien opérationnel, nous coordonnons chaque étape de votre développement grâce à un partenaire unique et de confiance.",
+  "approach3Description": "De la création d'entreprise et de la conformité réglementaire aux ressources humaines, aux études de Faisabilité, à l'immigration et au soutien opérationnel, nous coordonnons chaque étape de votre développement grâce à un partenaire unique et de confiance.",
 
   "approach4Title": "Croissance durable",
   "approach4Description": "À mesure que votre entreprise évolue, notre accompagnement évolue avec elle. Nous vous apportons des conseils stratégiques continus et des solutions concrètes pour soutenir votre croissance en toute confiance en Arabie saoudite."
@@ -369,14 +398,14 @@
 
   "tagline": "Accompagner les entreprises pour s'implanter, exercer leurs activités et se développer en Arabie saoudite",
 
-  "companyDesc": "Hayyak & Solutions accompagne les entreprises internationales et régionales dans leur implantation, leurs opérations et leur développement en Arabie saoudite grâce à des solutions de création d'entreprise, de services aux entreprises, de ressources humaines, de comptabilité, de conseil fiscal, d'immigration et d'accompagnement stratégique.",
+  "companyDesc": "Hayyak & Solutions accompagne les entreprises internationales et régionales dans leur implantation, leurs opérations et leur développement en Arabie saoudite grâce à des solutions de création d'entreprise, de services aux entreprises, de ressources humaines, des études de Faisabilité, du Conseil Stratégique,, d'immigration et d'accompagnement stratégique.",
 
   "services": "Services",
 
   "service1": "Création d'entreprise et accompagnement",
   "service2": "Services RH et gestion de la paie",
   "service3": "Solutions de bureaux et d'espaces de travail",
-  "service4": "Comptabilité, Zakat et fiscalité",
+  "service4": "Études de Faisabilité & Conseil Stratégique",
   "service5": "Immigration et mobilité internationale",
 
   "company": "Entreprise",
