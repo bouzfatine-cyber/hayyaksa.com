@@ -4,295 +4,206 @@ import { motion } from "framer-motion"
 import { useInView } from "framer-motion"
 import { useRef } from "react"
 import { useTranslations, useLocale } from "next-intl"
-import { ArrowRight, ArrowLeft, Calendar } from "lucide-react"
+import { ArrowRight, ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
+import { insightsData } from "@/app/[locale]/insights/data"
+
+/**
+ * Maps the `category` id stored on each article in data.ts to its
+ * translation key. Kept in sync with the Knowledge Hub filters.
+ */
+const CATEGORY_LABEL_KEYS: Record<string, string> = {
+  businessSetup: "categoryBusinessSetup",
+  corporateServices: "categoryCorporateServices",
+  hrPayroll: "categoryHRPayroll",
+  feasibilitystudies: "categoryfeasibilitystudies",
+  immigration: "categoryImmigration",
+  strategicPartnerships: "categoryStrategicPartnerships",
+  governmentRelations: "categoryGovernmentRelations",
+}
 
 export default function InsightsSection() {
-  const t = useTranslations()
+  const t = useTranslations("insights")
   const locale = useLocale()
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-100px" })
 
-  const insights = [
-    {
-      slug: "market-entry-saudi-arabia",
-      titleKey: "insights.insight1Title",
-      excerptKey: "insights.insight1Excerpt",
-      dateKey: "insights.insight1Date",
-      image: "/images/insights/article1.png",
-      featured: true,
-    },
-    {
-      slug: "vision-2030-investment",
-      titleKey: "insights.insight2Title",
-      excerptKey: "insights.insight2Excerpt",
-      dateKey: "insights.insight2Date",
-      image: "/images/insights/article2.png",
-      featured: false,
-    },
-    {
-      slug: "government-relations-ppp",
-      titleKey: "insights.insight3Title",
-      excerptKey: "insights.insight3Excerpt",
-      dateKey: "insights.insight3Date",
-      image: "/images/insights/article3.png",
-      featured: false,
-    },
-    {
-      slug: "gcc-expansion-strategy",
-      titleKey: "insights.insight4Title",
-      excerptKey: "insights.insight4Excerpt",
-      dateKey: "insights.insight4Date",
-      image: "/images/insights/article4.png",
-      featured: false,
-    },
-  ]
+  const isRTL = locale === "ar"
+  const DirectionArrow = isRTL ? ArrowLeft : ArrowRight
 
-  const featuredArticle = insights.find((i) => i.featured)
-  const otherArticles = insights.filter((i) => !i.featured)
+  // Single source of truth: the Knowledge Hub dataset.
+  const featuredArticle =
+    insightsData.find((article) => article.featured) ??
+    insightsData[0]
+
+  const otherArticles = insightsData
+    .filter((article) => article !== featuredArticle)
+    .slice(0, 3)
+
+  const categoryLabel = (category?: string) => {
+    const key = category ? CATEGORY_LABEL_KEYS[category] : undefined
+    return key ? t(key) : t("sectionLabel")
+  }
+
+  const meta = (article: (typeof insightsData)[number]) =>
+    `${t(article.dateKey)} \u2022 ${t(article.readTimeKey)}`
+
+  const CategoryBadge = ({ category }: { category?: string }) => (
+    <span className="inline-flex items-center rounded-full bg-[#00338D] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+      {categoryLabel(category)}
+    </span>
+  )
+
+  const ReadArticle = ({ className = "" }: { className?: string }) => (
+    <span
+      className={`inline-flex items-center gap-2 text-sm font-semibold text-[#00338D] transition-all group-hover:gap-3 ${className}`}
+    >
+      {t("readArticle")}
+      <DirectionArrow className="w-4 h-4" />
+    </span>
+  )
 
   return (
     <section id="insights" className="py-24 bg-[#F8F9FB]" ref={ref} suppressHydrationWarning>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
+        {/* ================================================================
+            SECTION HEADER
+        ================================================================ */}
         <motion.div
           initial={{ opacity: 1, y: 0 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-16"
+          className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-16 lg:mb-20"
         >
-          {locale === "ar" ? (
-            <>
-              {/* Arabic: CTA First */}
-              <Link
-                href={`/${locale}/insights`}
-                className="group inline-flex items-center gap-2 text-[#00338D] font-semibold mt-6 lg:mt-0 lg:order-2 hover:gap-3 transition-all whitespace-nowrap"
-              >
-                {t("insights.viewAll")}
-                <ArrowLeft className="w-5 h-5" />
-              </Link>
-              {/* Arabic: Title Block Second */}
-              <div className="lg:order-1">
-                <span className="text-sm font-semibold text-[#4B9FE1] uppercase tracking-wider">
-                  {t("insights.sectionLabel")}
-                </span>
-                <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-2">
-                  {t("insights.title")}
-                </h2>
-              </div>
-            </>
-          ) : (
-            <>
-              {/* English/French: Title Block First */}
-              <div>
-                <span className="text-sm font-semibold text-[#4B9FE1] uppercase tracking-wider">
-                  {t("insights.sectionLabel")}
-                </span>
-                <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-2">
-                  {t("insights.title")}
-                </h2>
-              </div>
-              {/* English/French: CTA Second */}
-              <Link
-                href={`/${locale}/insights`}
-                className="group inline-flex items-center gap-2 text-[#00338D] font-semibold mt-6 lg:mt-0 hover:gap-3 transition-all whitespace-nowrap"
-              >
-                {t("insights.viewAll")}
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            </>
-          )}
+          <div className="max-w-3xl">
+            <span className="text-sm font-semibold text-[#4B9FE1] uppercase tracking-[0.2em]">
+              {t("sectionLabel")}
+            </span>
+            <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mt-4 leading-[1.1] tracking-tight">
+              {t("libraryTitle")}
+            </h2>
+          </div>
+
+          <Link
+            href={`/${locale}/insights`}
+            className="group inline-flex items-center gap-2 text-[#00338D] font-semibold hover:gap-3 transition-all whitespace-nowrap lg:pb-2"
+          >
+            {t("ExploreKnowledgeHub")}
+            <DirectionArrow className="w-5 h-5" />
+          </Link>
         </motion.div>
 
-        {/* Main Grid: Featured Left + 3 Cards Right */}
-        {locale === "ar" ? (
-          <div
-            className={`flex flex-col lg:gap-8 gap-8 ${
-              locale === "ar"
-                ? "lg:flex-row-reverse"
-                : "lg:flex-row"
-            }`}
+        {/* ================================================================
+            FEATURED ARTICLE
+        ================================================================ */}
+        {featuredArticle && (
+          <motion.article
+            initial={{ opacity: 1, y: 0 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="mb-12 lg:mb-16"
           >
-            {/* Arabic: 3 Smaller Cards First (Right Side) */}
-            <div className="lg:w-2/3 flex flex-col gap-6 order-2 lg:order-none">
-              {otherArticles.map((article, index) => (
-                <motion.article
-                  key={article.titleKey}
-                  initial={{ opacity: 1, y: 0 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 + 0.1 * (index + 1) }}
-                >
-                  <Link
-                    href={`/${locale}/insights/${article.slug}`}
-                    className="block h-full"
-                  >
-                    <div className="relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow group flex flex-row-reverse items-start gap-4 p-4 md:p-5">
-                      {/* Small Image on Left */}
-                      <div className="relative w-24 h-24 md:w-28 md:h-28 flex-shrink-0 overflow-hidden rounded-lg">
-                        <Image
-                          src={article.image}
-                          alt={t(article.titleKey)}
-                          fill
-                          sizes="(max-width: 768px) 100px, 112px"
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                          unoptimized
-                        />
-                      </div>
+            <Link
+              href={`/${locale}/insights/${featuredArticle.slug}`}
+              className="group block"
+            >
+              <div className="grid lg:grid-cols-[1.3fr_1fr] bg-white rounded-3xl overflow-hidden border border-black/5 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                {/* Large landscape image */}
+                <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[460px] overflow-hidden">
+                  <Image
+                    src={featuredArticle.image}
+                    alt={t(featuredArticle.titleKey)}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    unoptimized
+                  />
+                </div>
 
-                      {/* Content on Right */}
-                      <div className="flex-grow flex flex-col justify-between">
-                        {/* Title */}
-                        <h3 className="font-serif text-sm md:text-base text-foreground mb-3 group-hover:text-[#00338D] transition-colors leading-snug">
-                          {t(article.titleKey)}
-                        </h3>
-                        {/* Date */}
-                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                          <Calendar className="w-3 h-3" />
-                          {t(article.dateKey)}
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.article>
-              ))}
-            </div>
-
-            {/* Arabic: Featured Article Second (Left Side) */}
-            {featuredArticle && (
-              <motion.article
-                initial={{ opacity: 1, y: 0 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="lg:w-1/3 lg:flex-shrink-0 order-1 lg:order-none"
-              >
-                <Link
-                  href={`/${locale}/insights/${featuredArticle.slug}`}
-                  className="block h-full"
-                >
-                  <div className="relative h-full bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow group flex flex-col">
-                    {/* Featured Image - Large */}
-                    <div className="relative h-64 md:h-80 lg:h-96 overflow-hidden flex-shrink-0">
-                      <Image
-                        src={featuredArticle.image}
-                        alt={t(featuredArticle.titleKey)}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        unoptimized
-                      />
-
-                    </div>
-                    {/* Featured Content */}
-                    <div className="p-6 md:p-8 flex flex-col flex-grow">
-                      <h3 className="font-serif text-lg md:text-xl lg:text-2xl text-foreground mb-4 group-hover:text-[#00338D] transition-colors leading-tight">
-                        {t(featuredArticle.titleKey)}
-                      </h3>
-                      <div
-                        className={`flex items-center gap-2 text-xs text-muted-foreground mt-auto ${
-                          locale === "ar" ? "flex-row-reverse justify-end" : ""
-                        }`}
-                      >
-                        <Calendar className="w-4 h-4" />
-                        {t(featuredArticle.dateKey)}
-                      </div>
-                    </div>
+                {/* Editorial content */}
+                <div className="flex flex-col justify-center gap-6 p-8 md:p-12 lg:p-14">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="inline-flex items-center rounded-full bg-[#DCEBFA] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#00338D]">
+                      {t("featuredLabel")}
+                    </span>
+                    <CategoryBadge category={featuredArticle.category} />
                   </div>
-                </Link>
-              </motion.article>
-            )}
-          </div>
-        ) : (
-          <div className="flex flex-col lg:flex-row lg:gap-8 gap-8">
-            {/* English/French: Featured Article First (Left Side) */}
-            {featuredArticle && (
-              <motion.article
-                initial={{ opacity: 1, y: 0 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="lg:w-1/3 lg:flex-shrink-0"
-              >
-                <Link
-                  href={`/${locale}/insights/${featuredArticle.slug}`}
-                  className="block h-full"
-                >
-                  <div className="relative h-full bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow group flex flex-col">
-                    {/* Featured Image - Large */}
-                    <div className="relative h-64 md:h-80 lg:h-96 overflow-hidden flex-shrink-0">
-                      <Image
-                        src={featuredArticle.image}
-                        alt={t(featuredArticle.titleKey)}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        unoptimized
-                      />
 
-                    </div>
-                    {/* Featured Content */}
-                    <div
-                      className={`p-6 md:p-8 flex flex-col flex-grow ${
-                        locale === "ar" ? "text-right" : ""
-                      }`}
-                    >
-                      <h3 className="font-serif text-lg md:text-xl lg:text-2xl text-foreground mb-4 group-hover:text-[#00338D] transition-colors leading-tight">
-                        {t(featuredArticle.titleKey)}
-                      </h3>
-                      <div className="flex items-center gap-2 text-xs text-muted-foreground mt-auto">
-                        <Calendar className="w-4 h-4" />
-                        {t(featuredArticle.dateKey)}
-                      </div>
-                    </div>
+                  <h3 className="font-serif text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight transition-colors group-hover:text-[#00338D]">
+                    {t(featuredArticle.titleKey)}
+                  </h3>
+
+                  <p className="text-base md:text-lg text-muted-foreground leading-relaxed line-clamp-4">
+                    {t(featuredArticle.excerptKey)}
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-black/5">
+                    <span className="text-sm text-muted-foreground">
+                      {meta(featuredArticle)}
+                    </span>
+                    <ReadArticle />
                   </div>
-                </Link>
-              </motion.article>
-            )}
-
-            {/* English/French: 3 Smaller Cards Second (Right Side) */}
-            <div className="lg:w-2/3 flex flex-col gap-6">
-              {otherArticles.map((article, index) => (
-                <motion.article
-                  key={article.titleKey}
-                  initial={{ opacity: 1, y: 0 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 + 0.1 * (index + 1) }}
-                >
-                  <Link
-                    href={`/${locale}/insights/${article.slug}`}
-                    className="block h-full"
-                  >
-                    <div className="relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow group flex items-start gap-4 p-4 md:p-5">
-                      {/* Small Image on Left */}
-                      <div className="relative w-24 h-24 md:w-28 md:h-28 flex-shrink-0 overflow-hidden rounded-lg">
-                        <Image
-                          src={article.image}
-                          alt={t(article.titleKey)}
-                          fill
-                          sizes="(max-width: 768px) 100px, 112px"
-                          className="object-cover group-hover:scale-105 transition-transform duration-500"
-                          unoptimized
-                        />
-                      </div>
-
-                      {/* Content on Right */}
-                      <div className="flex-grow flex flex-col justify-between">
-                        {/* Title */}
-                        <h3 className="font-serif text-sm md:text-base text-foreground mb-3 group-hover:text-[#00338D] transition-colors leading-snug">
-                          {t(article.titleKey)}
-                        </h3>
-                        {/* Date */}
-                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                          <Calendar className="w-3 h-3" />
-                          {t(article.dateKey)}
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                </motion.article>
-              ))}
-            </div>
-          </div>
+                </div>
+              </div>
+            </Link>
+          </motion.article>
         )}
+
+        {/* ================================================================
+            OTHER ARTICLES — 3 / 2 / 1 columns, equal heights
+        ================================================================ */}
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {otherArticles.map((article, index) => (
+            <motion.article
+              key={article.id}
+              initial={{ opacity: 1, y: 0 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 + 0.1 * (index + 1) }}
+              className="h-full"
+            >
+              <Link
+                href={`/${locale}/insights/${article.slug}`}
+                className="group block h-full"
+              >
+                <div className="flex h-full flex-col bg-white rounded-2xl overflow-hidden border border-black/5 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                  {/* Consistent image size across every card */}
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image
+                      src={article.image}
+                      alt={t(article.titleKey)}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      unoptimized
+                    />
+                  </div>
+
+                  <div className="flex flex-1 flex-col gap-4 p-6 md:p-7">
+                    <div>
+                      <CategoryBadge category={article.category} />
+                    </div>
+
+                    <h3 className="font-serif text-xl font-bold text-foreground leading-snug transition-colors group-hover:text-[#00338D]">
+                      {t(article.titleKey)}
+                    </h3>
+
+                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
+                      {t(article.excerptKey)}
+                    </p>
+
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-black/5">
+                      <span className="text-xs text-muted-foreground">
+                        {meta(article)}
+                      </span>
+                      <ReadArticle className="text-xs" />
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   )

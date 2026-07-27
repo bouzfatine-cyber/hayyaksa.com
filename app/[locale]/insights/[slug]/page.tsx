@@ -155,6 +155,20 @@ export default function InsightDetailPage({
             </section>
           )}
 
+          {/* Managing Director Quote */}
+          {contentData?.mdQuote && (
+            <section className="mb-14">
+              <div className="bg-slate-50 rounded-xl px-10 py-10 border-s-4 border-[#00338D]">
+                <blockquote className="text-2xl md:text-3xl font-light italic leading-relaxed text-gray-900">
+                  “{contentData.mdQuote.quote}”
+                </blockquote>
+                <p className="mt-8 text-sm uppercase tracking-widest font-semibold text-[#00338D]">
+                  {contentData.mdQuote.author}
+                </p>
+              </div>
+            </section>
+          )}
+
          {/* CTA */}
 <section className="bg-gradient-to-r from-blue-900 to-blue-800 text-white rounded-lg p-8 md:p-12 mb-12 text-center">
   <div className="max-w-3xl mx-auto">
