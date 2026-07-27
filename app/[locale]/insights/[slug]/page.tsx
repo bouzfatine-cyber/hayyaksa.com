@@ -135,7 +135,13 @@ export default function InsightDetailPage({
           {/* Recommendations */}
           {contentData?.recommendations && (
             <section className="mb-12">
-              <h2 className="text-3xl font-bold mb-6">Actionable Recommendations</h2>
+              <h2 className="text-3xl font-bold mb-6">
+  {locale === 'en'
+    ? 'Actionable Recommendations'
+    : locale === 'fr'
+    ? 'Recommandations stratégiques'
+    : 'التوصيات الاستراتيجية'}
+</h2>
               <ol className="space-y-4">
                 {contentData.recommendations.map((rec: string, idx: number) => (
                   <li key={idx} className="flex gap-4">
