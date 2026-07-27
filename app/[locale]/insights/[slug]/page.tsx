@@ -43,7 +43,7 @@ export default function InsightDetailPage({
             >
               <span>{locale === 'ar' ? '→' : '←'}</span>
               <span>
-                {locale === 'en' ? 'Back to Insights' : locale === 'fr' ? 'Retour aux Insights' : 'العودة إلى المستجدات'}
+                {locale === 'en' ? 'Back to Insights' : locale === 'fr' ? 'Retour aux Perspectives' : 'العودة إلى المستجدات'}
               </span>
             </Link>
             <div className="flex items-center gap-4 mb-6">
